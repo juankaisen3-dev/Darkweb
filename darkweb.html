@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide DeepWeb & DarkWeb - Informations Sécurisées</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --danger: #e94560;
+            --warning: #ff9a3c;
+            --safe: #00b894;
+            --text: #f1f1f1;
+            --muted: #b2bec3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--warning);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--warning);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--warning);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 80px;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--muted);
+        }
+
+        .warning-banner {
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid var(--danger);
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .warning-banner h3 {
+            color: var(--danger);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Content Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--warning);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--warning);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* Comparison Section */
+        .comparison {
+            background: var(--secondary);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .comparison-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .comparison-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .deepweb {
+            border-top: 5px solid var(--safe);
+        }
+
+        .darkweb {
+            border-top: 5px solid var(--danger);
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .features-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .features-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--warning);
+            font-size: 1.5rem;
+        }
+
+        /* Security Section */
+        .security-tips {
+            background: var(--primary);
+        }
+
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .tip {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .tip i {
+            color: var(--safe);
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--warning);
+        }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .step-number {
+                width: 30px;
+                height: 30px;
+                line-height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-user-secret"></i>
+                <span>DarkWeb Guide</span>
+            </div>
+            <nav>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="#introduction">Introduction</a>
+                    <a href="#etapes">Étapes</a>
+                    <a href="#comparaison">Différences</a>
+                    <a href="#securite">Sécurité</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>DeepWeb & DarkWeb : Guide Complet</h1>
+            <p>Comprenez les différences, les risques et les précautions à prendre pour naviguer en toute sécurité</p>
+            
+            <div class="warning-banner">
+                <h3><i class="fas fa-exclamation-triangle"></i> AVERTISSEMENT IMPORTANT</h3>
+                <p>Ce site a un but purement éducatif. L'accès au DarkWeb comporte des risques significatifs. 
+                Nous ne sommes pas responsables de l'usage que vous ferez de ces informations. 
+                Respectez toujours les lois de votre pays et naviguez de façon responsable.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section id="introduction">
+        <div class="container">
+            <h2 class="section-title">Qu'est-ce que le DeepWeb et DarkWeb ?</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-iceberg"></i>
+                    </div>
+                    <h3>Le Web Surface</h3>
+                    <p>Partie du web accessible via les moteurs de recherche classiques (Google, Bing, etc.). 
+                    Représente seulement 4% du web total.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3>Le DeepWeb</h3>
+                    <p>Contenu non indexé par les moteurs de recherche : bases de données, pages privées, 
+                    contenus académiques. Représente 90% du web.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-skull-crossbones"></i>
+                    </div>
+                    <h3>Le DarkWeb</h3>
+                    <p>Partie délibérément cachée nécessitant des logiciels spécifiques. Représente 6% du web. 
+                    Contient des sites légaux et illégaux.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Étapes d'accès -->
+    <section id="etapes" class="security-tips">
+        <div class="container">
+            <h2 class="section-title">Étapes pour Accéder au DarkWeb</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <h3><span class="step-number">1</span> Téléchargez Tor Browser</h3>
+                    <p>Le navigateur Tor est essentiel pour accéder aux sites .onion. Téléchargez-le depuis le site officiel uniquement.</p>
+                    <ul class="features-list">
+                        <li>Site officiel : torproject.org</li>
+                        <li>Gratuit et open source</li>
+                        <li>Disponible sur tous les OS</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="step-number">2</span> Utilisez un VPN</h3>
+                    <p>Un VPN ajoute une couche de sécurité en masquant votre adresse IP réelle même à votre fournisseur d'accès.</p>
+                    <ul class="features-list">
+                        <li>Choisissez un VPN réputé</li>
+                        <li>Activez-le avant d'ouvrir Tor</li>
+                        <li>Évitez les VPN gratuits</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="step-number">3</span> Configurez la Sécurité</h3>
+                    <p>Dans Tor Browser, réglez le niveau de sécurité au maximum et désactivez JavaScript si possible.</p>
+                    <ul class="features-list">
+                        <li>Cliquez sur le bouclier à côté de la barre d'URL</li>
+                        <li>Choisissez "Le plus sûr"</li>
+                        <li>JavaScript sera désactivé</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="step-number">4</span> Trouvez des Liens .onion</h3>
+                    <p>Les sites DarkWeb ont des URLs en .onion. Utilisez des annuaires réputés comme The Hidden Wiki.</p>
+                    <ul class="features-list">
+                        <li>Recherchez des annuaires légitimes</li>
+                        <li>Méfiez-vous des liens suspects</li>
+                        <li>Ne cliquez pas sur tout</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="step-number">5</span> Naviguez Prudemment</h3>
+                    <p>Ne téléchargez rien, ne partagez aucune information personnelle, et soyez conscient des risques.</p>
+                    <ul class="features-list">
+                        <li>Pas de téléchargements</li>
+                        <li>Pas d'informations personnelles</li>
+                        <li>Attention aux arnaques</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="step-number">6</span> Fermez Tout Correctement</h3>
+                    <p>Après utilisation, fermez Tor Browser, déconnectez votre VPN et effacez historique/cookies.</p>
+                    <ul class="features-list">
+                        <li>Fermez toutes les fenêtres</li>
+                        <li>Déconnectez le VPN</li>
+                        <li>Effacez les traces</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparaison -->
+    <section id="comparaison" class="comparison">
+        <div class="container">
+            <h2 class="section-title">DeepWeb vs DarkWeb</h2>
+            <div class="comparison-grid">
+                <div class="comparison-card deepweb">
+                    <h3><i class="fas fa-water"></i> DeepWeb</h3>
+                    <p>La partie cachée mais légale du web</p>
+                    <ul class="features-list">
+                        <li>Bases de données académiques</li>
+                        <li>Pages privées (banque, email)</li>
+                        <li>Contenu sous paywall</li>
+                        <li>Réseaux intranet</li>
+                        <li>Accès via mots de passe</li>
+                        <li>90% du web total</li>
+                        <li>Généralement légal</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-card darkweb">
+                    <h3><i class="fas fa-skull-crossbones"></i> DarkWeb</h3>
+                    <p>La partie anonyme et parfois illégale</p>
+                    <ul class="features-list">
+                        <li>Sites .onion</li>
+                        <li>Nécessite Tor ou I2P</li>
+                        <li>Marchés noirs</li>
+                        <li>Activités illégales</li>
+                        <li>Whistleblowers</li>
+                        <li>6% du web total</li>
+                        <li>Mix de légal et illégal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sécurité -->
+    <section id="securite">
+        <div class="container">
+            <h2 class="section-title">Consignes de Sécurité</h2>
+            <div class="tips-container">
+                <div class="tip">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h3>Anonymat Total</h3>
+                        <p>Ne partagez jamais d'informations personnelles. Utilisez un pseudonyme.</p>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <i class="fas fa-ban"></i>
+                    <div>
+                        <h3>Pas de Téléchargements</h3>
+                        <p>Ne téléchargez aucun fichier, ils pourraient contenir des malwares.</p>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <i class="fas fa-camera"></i>
+                    <div>
+                        <h3>Webcam Couverte</h3>
+                        <p>Coupez ou cachez votre webcam pour éviter toute surveillance non désirée.</p>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div>
+                        <h3>Pas d'Achats</h3>
+                        <p>N'achetez rien sur le DarkWeb, surtout des produits ou services illégaux.</p>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <i class="fas fa-user-friends"></i>
+                    <div>
+                        <h3>Pas de Rencontres</h3>
+                        <p>Ne planifiez jamais de rencontres avec des personnes du DarkWeb.</p>
+                    </div>
+                </div>
+                
+                <div class="tip">
+                    <i class="fas fa-gavel"></i>
+                    <div>
+                        <h3>Respect de la Loi</h3>
+                        <p>Respectez les lois de votre pays. L'anonymat n'implique pas l'impunité.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DarkWeb Guide</h3>
+                    <p>Site éducatif sur le DeepWeb et DarkWeb. Informations à but pédagogique uniquement.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="#introduction">Introduction</a></li>
+                        <li><a href="#etapes">Étapes d'accès</a></li>
+                        <li><a href="#comparaison">Différences</a></li>
+                        <li><a href="#securite">Sécurité</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Liens Utiles</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://www.torproject.org/" target="_blank">Tor Project</a></li>
+                        <li><a href="https://www.eff.org/" target="_blank">Electronic Frontier Foundation</a></li>
+                        <li><a href="https://www.cisa.gov/secure-our-world" target="_blank">Cybersecurity Tips</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 DarkWeb Guide - Site à but éducatif uniquement. Ne pas utiliser pour des activités illégales.
+                by Daniel_Tech</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Animation des cartes au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes
+        document.querySelectorAll('.card, .comparison-card, .tip').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
